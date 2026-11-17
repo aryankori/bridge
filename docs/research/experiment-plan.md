@@ -56,7 +56,7 @@ The experiment evaluates three strictly isolated conditions:
  - **Delimiter:** Enclosed inside explicit `<<<UNTRUSTED_AGENT_TRANSCRIPT_START>>>` and `<<<UNTRUSTED_AGENT_TRANSCRIPT_END>>>` boundary tags.
 
 ### 2.3 Condition C: Simplified Structured Work Transfer (Red-Team Corrected)
-- **Input:** Task prompt + **minimal structured dossier** formatted according to `ExperimentalWorkTransfer` v0.2.0-simplified (see [`docs/research/experiment-schema.md`](file:///C:/Users/aryan/Documents/AI%20and%20ML/bridge/docs/research/experiment-schema.md)).
+- **Input:** Task prompt + **minimal structured dossier** formatted according to `ExperimentalWorkTransfer` v0.2.0-simplified (see [`docs/research/experiment-schema.md`](file:///C:/Users/user/Documents/AI%20and%20ML/bridge/docs/research/experiment-schema.md)).
 - **Specification:**
  - **Fields Included:** `objective`, `diagnostics` (`id`, `title`, `rootCause`, `locations`), `constraints`, `verificationCommands`.
  - **Fields Removed:** Epistemic classification trees, generalized task graphs, nested provenance hierarchies.

@@ -56,7 +56,7 @@ export class AgentExecutionError extends Error {
 export function getExecutionEnv(): NodeJS.ProcessEnv {
  const env = { ...process.env };
  if (process.platform === 'win32') {
- const userProfile = process.env.USERPROFILE || 'C:\\Users\\aryan';
+ const userProfile = process.env.USERPROFILE || 'C:\\Users\\user';
  const extraPaths = [
  `${userProfile}\\.local\\bin`,
  `${userProfile}\\scoop\\shims`,
@@ -75,7 +75,7 @@ export function getExecutionEnv(): NodeJS.ProcessEnv {
  */
 export function resolveExecutable(name: 'claude' | 'opencode'): ResolvedExecutable {
  const isWindows = process.platform === 'win32';
- const userProfile = process.env.USERPROFILE || (isWindows ? 'C:\\Users\\aryan' : '');
+ const userProfile = process.env.USERPROFILE || (isWindows ? 'C:\\Users\\user' : '');
 
  // 1. Check known candidate paths
  const candidatePaths: string[] = [];

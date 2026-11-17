@@ -2,7 +2,7 @@
 
 **Author:** aryankori
 **Date:** 2026-09-02 
-**Target Repository:** `bridge` (`C:\Users\aryan\Documents\AI and ML\bridge`) 
+**Target Repository:** `bridge` (`C:\Users\user\Documents\AI and ML\bridge`) 
 **Status:** FORENSIC RECONCILIATION COMPLETE 
 
 ---

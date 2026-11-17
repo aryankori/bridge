@@ -23,7 +23,7 @@
 | 1 | **Runner Process Active** | **YES** | Process `pnpm tsx research/experiments/exp-005/run-pilot.ts --replications 2 --seed 42` is actively running under background task `task-3634`. |
 | 2 | **60-Trial Run Finished** | **NO** | Currently executing Trial 42/60 (`exp005-scn-001` [Condition A, Rep 1]). |
 | 3 | **Manifest File Exists** | **YES** | `exp005-manifest.json` exists on disk. |
-| 4 | **Manifest Location** | **VERIFIED** | `C:\Users\aryan\Documents\AI and ML\bridge\research\experiments\exp-005\exp005-manifest.json` |
+| 4 | **Manifest Location** | **VERIFIED** | `C:\Users\user\Documents\AI and ML\bridge\research\experiments\exp-005\exp005-manifest.json` |
 | 5 | **Worktree Artifact Dirs** | **22 directories** | Located under `research/experiments/exp-005/worktrees/`. |
 | 6 | **Completed Trials Count** | **41 attempted** | 20 completed with exit code 0; 21 timed out (>180s). |
 | 7 | **Failed/Invalid Trials** | **21 timeouts** | 21 trials hit the 180s execution limit (valid agent performance data); 0 corrupted or invalid records. |

@@ -12,11 +12,11 @@
 
 | Property | Value |
 |---|---|
-| Repository | `C:\Users\aryan\Documents\AI and ML\bridge` |
+| Repository | `C:\Users\user\Documents\AI and ML\bridge` |
 | Branch | `main` |
 | HEAD commit | `5f53d12` |
 | Working tree | Clean (no unstaged/uncommitted changes) |
-| Worktrees | Single worktree at `C:/Users/aryan/Documents/AI and ML/bridge` |
+| Worktrees | Single worktree at `C:/Users/user/Documents/AI and ML/bridge` |
 | Tracking | `origin/main` |
 | Reflog | Consistent; no detached HEAD; no hidden branches or stashes |
 
@@ -130,7 +130,7 @@ From `MEMORY.md` (persistent across sessions):
 
 - **EXP-004:** Resolver validated at 76% accuracy, 0% false-allow. Resolver frozen at commit `fc322c6`. Pre-validated on 10/10 scenarios (100% exact match) in corrected code.
 - **EXP-005:** Infrastructure-broken. Checkpointing stopped at 25/49 (per memory). No `node_modules`. Windows/PowerShell/batch mismatch identified as a contributing factor.
-- **Kanban board:** `bridge` board at `C:\Users\aryan\AppData\Local\hermes\kanban\boards\bridge\kanban.db`. 15 tasks. Dependency chain: EXP-005 -> EXP-006 -> EXP-007 -> Enterprise governance. Parallel track: CLI resolver -> Auth graph -> Precedent -> Multi-agent.
+- **Kanban board:** `bridge` board at `C:\Users\user\AppData\Local\hermes\kanban\boards\bridge\kanban.db`. 15 tasks. Dependency chain: EXP-005 -> EXP-006 -> EXP-007 -> Enterprise governance. Parallel track: CLI resolver -> Auth graph -> Precedent -> Multi-agent.
 - **Tavily:** Preferred research tool for Bridge project. MCP server enabled at `https://mcp.tavily.com/mcp/` but unauthenticated.
 - **Consensus thesis:** Authority-resolution infrastructure, not agent orchestration platform. Must justify against original work-transfer pain. Biggest threat = model providers baking in instruction hierarchy.
 - **C: drive:** 97% full (464/475 GiB) - potential factor in artifact loss.

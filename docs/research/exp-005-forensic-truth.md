@@ -84,7 +84,7 @@ All harness source files are present and read:
 | C: drive capacity | 97% full (464/475 GiB) at time of investigation |
 | Windows/PowerShell/bash mismatch | Identified in prior sessions as a contributing factor |
 | node_modules | Absent (per prior session reports) |
-| Claude Code CLI | Installed at `C:\Users\aryan\AppData\Local\ClaudeCode\kappa-cli.exe` (v2.0.7) |
+| Claude Code CLI | Installed at `C:\Users\user\AppData\Local\ClaudeCode\kappa-cli.exe` (v2.0.7) |
 
 **Finding:** Environmental factors (disk capacity, shell mismatch, missing dependencies) are consistent with an infrastructure failure.
 

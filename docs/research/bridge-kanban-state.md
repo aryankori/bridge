@@ -1,7 +1,7 @@
 # Bridge Kanban Board - Complete State
 
 **Board:** Bridge Research Program 
-**Location:** `C:\Users\aryan\AppData\Local\hermes\kanban\boards\bridge\kanban.db` 
+**Location:** `C:\Users\user\AppData\Local\hermes\kanban\boards\bridge\kanban.db` 
 **Profiles discovered:** `default`, `gem`
 
 ```

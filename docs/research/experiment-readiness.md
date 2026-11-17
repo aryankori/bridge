@@ -19,8 +19,8 @@ Agent executables are resolved dynamically at runtime using a deterministic reso
 
 | Agent Role | Target Name | Resolved Executable Path | Resolution Source | Verification Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Agent A (Analyzer)** | `claude` | `C:\Users\aryan\.local\bin\claude.exe` | Configured candidate | Verified on disk (`fs.existsSync`) |
-| **Agent B (Executor)** | `opencode` | `C:\Users\aryan\scoop\shims\opencode.exe` | Configured candidate | Verified on disk (`fs.existsSync`) |
+| **Agent A (Analyzer)** | `claude` | `C:\Users\user\.local\bin\claude.exe` | Configured candidate | Verified on disk (`fs.existsSync`) |
+| **Agent B (Executor)** | `opencode` | `C:\Users\user\scoop\shims\opencode.exe` | Configured candidate | Verified on disk (`fs.existsSync`) |
 
 ---
 
@@ -82,7 +82,7 @@ Agent A Execution (runClaudeAnalysis)
 
 ## 6. Live Smoke Test Results
 
-Tracked smoke test script: [`research/experiments/exp-001/smoke-tests.ts`](file:///C:/Users/aryan/Documents/AI%20and%20ML/bridge/research/experiments/exp-001/smoke-tests.ts)
+Tracked smoke test script: [`research/experiments/exp-001/smoke-tests.ts`](file:///C:/Users/user/Documents/AI%20and%20ML/bridge/research/experiments/exp-001/smoke-tests.ts)
 
 | Target | Command | Test Directory | Result | Notes |
 | :--- | :--- | :--- | :--- | :--- |

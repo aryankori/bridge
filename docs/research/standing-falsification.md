@@ -10,7 +10,7 @@
 
 | Term | Formal Definition | Anti-Definition | Example |
 |---|---|---|---|
-| **Identity** | Who/what this actor is | - | "agent-alpha", "aryan@example.com" |
+| **Identity** | Who/what this actor is | - | "agent-alpha", "alex@example.com" |
 | **Authentication** | Proof that this actor IS who it claims | - | OAuth token, SPIFFE SVID |
 | **Authorization** | Binary answer: **CAN** actor X perform action Y? | Gatekeeping, not arbitration | IAM says "yes" or "no" |
 | **Permission** | Granted capability to perform action | - | `merge:pull-requests` |
@@ -21,7 +21,7 @@
 | **Decision Right** | Specific grant to make a decision of type T | Decentralized authority | "Board approves M&A" |
 | **STANDING** | **Comparative**: when A and B both have authority over X and conflict, **which authority prevails and why** | Not binary; not a gate; an arbitration primitive | "Security veto defeats Product approval" |
 | **Commitment** | A decision that has been made and recorded | Retrospective | "We use PostgreSQL" |
-| **Accountability** | Who answers for the outcome | Retrospective | "Aryan answers for this incident" |
+| **Accountability** | Who answers for the outcome | Retrospective | "Alex answers for this incident" |
 
 ---
 

@@ -36,7 +36,7 @@ We compare every major technical claim against:
 
 | Claim by Hermes | Status | Evidence & Audit Findings |
 | :--- | :--- | :--- |
-| **Claude Code runs as CLI subprocess with JSON-lines stream** | `[VERIFIED]` | `claude.exe` exists at `C:\Users\aryan\.local\bin\claude.exe`. Supports `--output-format stream-json` and `--input-format stream-json`. |
+| **Claude Code runs as CLI subprocess with JSON-lines stream** | `[VERIFIED]` | `claude.exe` exists at `C:\Users\user\.local\bin\claude.exe`. Supports `--output-format stream-json` and `--input-format stream-json`. |
 | **Claude Code uses Windows named pipes for daemon supervisor** | `[VERIFIED]` | Hermes did not mention this, but local forensics verified `\\.\pipe\cc-daemon-*-control` in `~\.claude\daemon.log`. |
 | **Codex CLI is installed locally alongside Claude Code** | `[CONTRADICTED]` | `Get-Command codex` fails on this machine. OpenAI does not provide an official standalone `codex.exe` CLI on this system. The `~\.codex` directory on disk belongs to OpenCode/Codex storage, not an official OpenAI CLI binary. |
 | **OpenCode runs as CLI subprocess with stdio** | `[SUPPORTED]` | OpenCode v1.18.23 exists. However, Hermes understates its native interface: OpenCode has an official ACP server (`opencode acp`) and headless HTTP daemon (`opencode serve`), not just raw stdio. |
@@ -195,7 +195,7 @@ export interface AgentAdapter {
 
 1. **Indirect Prompt Injection:** Agent A receives untrusted content from a repository. Agent A writes a malicious instruction into the context. Bridge transfers the context to Agent B. Agent B executes an unauthorized destructive shell command.
 2. **Subprocess Secret Leaks:** Spawning agent subprocesses inherits `process.env`. If Bridge environment contains API tokens, child agents can inspect their own environment and exfiltrate credentials.
-3. **Windows Path Canonicalization Bypass:** On Windows, `C:\Users\aryan\DOCUME~1\` and `C:\Users\aryan\Documents\` refer to the same folder. Case-insensitive matching and 8.3 short filenames can bypass naive string-based path allowlists.
+3. **Windows Path Canonicalization Bypass:** On Windows, `C:\Users\user\DOCUME~1\` and `C:\Users\user\Documents\` refer to the same folder. Case-insensitive matching and 8.3 short filenames can bypass naive string-based path allowlists.
 
 ### 7.2 Required Security Controls for First Slice
 

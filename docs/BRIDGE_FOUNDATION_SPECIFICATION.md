@@ -26,7 +26,7 @@ Package Managers: Scoop (36 packages), Chocolatey (19 packages), pnpm (v9.15.3)
 
 | Agent | Version | Binary Path | Data Directory | Runtime Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Claude Code** | 2.1.233 | `C:\Users\aryan\.local\bin\claude.exe` | `~\.claude\` & `%APPDATA%\Claude\` | Installed (Daemon on named pipe) |
+| **Claude Code** | 2.1.233 | `C:\Users\user\.local\bin\claude.exe` | `~\.claude\` & `%APPDATA%\Claude\` | Installed (Daemon on named pipe) |
 | **OpenCode** | 1.18.23 | `~\scoop\apps\opencode\current\opencode.exe` | `~\.config\opencode\` & `~\.codex\` | Active (Desktop + CLI) |
 | **Hermes Agent** | 0.20.2 | `~\AppData\Local\hermes\hermes-agent\venv\Scripts\hermes.exe` | `~\AppData\Local\hermes\` | Active (Desktop UI + Server) |
 | **Gemini CLI** | 0.42.0 | `~\scoop\apps\nodejs\current\bin\gemini.ps1` | `~\.gemini\` | Installed |
@@ -222,7 +222,7 @@ export interface ContextCarrier {
 ## 12. Security Model
 
 1. **Executable Whitelist:** Bridge only launches binaries matching cryptographic hashes or verified local paths (`~\.local\bin\claude.exe`, `~\scoop\apps\...`).
-2. **Path Containment Sandbox:** Working directories are restricted to user-approved roots (`C:\Users\aryan\Documents\AI and ML`).
+2. **Path Containment Sandbox:** Working directories are restricted to user-approved roots (`C:\Users\user\Documents\AI and ML`).
 3. **Loopback Isolation:** All network-based transports (`opencode serve`, `hermes serve`) bind strictly to `127.0.0.1`. Non-loopback binding is rejected.
 4. **Secret Sanitization Engine:** Output streams are filtered in real-time to prevent transmission of API keys, bearer tokens, or environment credentials across the event bus.
 5. **Human Approval Gateway:** Dangerous capabilities (destructive file writes, arbitrary shell execution) require an explicit confirmation event before dispatch.

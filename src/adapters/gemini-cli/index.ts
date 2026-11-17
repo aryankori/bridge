@@ -61,7 +61,7 @@ export class GeminiCliAdapter implements AgentAdapter {
 
  static resolveExecutablePath(): string {
  const isWindows = process.platform === 'win32';
- const userProfile = process.env['USERPROFILE'] ?? (isWindows ? 'C:\\Users\\aryan' : '');
+ const userProfile = process.env['USERPROFILE'] ?? (isWindows ? 'C:\\Users\\user' : '');
 
  const candidates: string[] = isWindows
  ? [

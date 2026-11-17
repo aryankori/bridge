@@ -32,7 +32,7 @@ export interface SmokeTestResult {
 export async function runClaudeSmokeTest(timeoutMs: number = 90_000): Promise<SmokeTestResult> {
  const startTime = performance.now();
  const resolved = resolveExecutable('claude');
- const cwd = process.cwd(); // Contains spaces: C:\Users\aryan\Documents\AI and ML\bridge
+ const cwd = process.cwd(); // Contains spaces: C:\Users\user\Documents\AI and ML\bridge
 
  const args = [
  '-p',
