@@ -258,8 +258,9 @@ describe('StdioJsonTransport', () => {
   await transport.send({ msg: 2 });
   await transport.send({ msg: 3 });
 
-  // Give messages time to be processed and enqueued
-  await new Promise(r => setTimeout(r, 100));
+  // Wait until all 4 messages have been processed (2 drops = 2 errors) instead of a
+  // fixed 100 ms sleep, which was too short under coverage load on slower machines.
+  await vi.waitFor(() => expect(errors.length).toBeGreaterThanOrEqual(2), { timeout: 3000, interval: 20 });
 
   expect(errors.length).toBeGreaterThan(0);
   expect(errors[0].message).toContain('queue limit exceeded');
