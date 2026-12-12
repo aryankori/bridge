@@ -107,7 +107,7 @@ export class StdioJsonTransport implements Transport {
  try {
  const parsed = JSON.parse(trimmed);
  this.enqueue(parsed);
- } catch (err) {
+ } catch {
  // Non-JSON line - some agents emit preamble text before JSON.
  // Capture it but don't crash.
  this.stderrLines.push(`[non-json stdout] ${trimmed}`);

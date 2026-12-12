@@ -56,3 +56,11 @@ temp/
 scratch/
 research/experiments/*/artifacts/
 research/experiments/*/worktrees/
+
+# LaTeX build byproducts (main.pdf is kept)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.log
+paper/*.toc

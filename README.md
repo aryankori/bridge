@@ -11,17 +11,13 @@
     <a href="https://github.com/aryankori/bridge/actions/workflows/ci.yml"><img src="https://github.com/aryankori/bridge/actions/workflows/ci.yml/badge.svg" alt="GitHub CI" /></a>
     <a href="https://gitlab.com/aryankori/bridge/-/pipelines"><img src="https://gitlab.com/aryankori/bridge/badges/main/pipeline.svg" alt="GitLab CI" /></a>
     <a href="https://bridge-rho-wine.vercel.app"><img src="https://img.shields.io/badge/website-live-000000?style=flat-square&logo=vercel" alt="Website" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Private-107C41.svg?style=flat-square" alt="License" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-107C41.svg?style=flat-square" alt="License" /></a>
     <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%E2%89%A520.0.0-339933.svg?style=flat-square&logo=node.js&logoColor=white" alt="Node" /></a>
     <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/typescript-5.7-3178C6.svg?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
     <a href="https://vitest.dev/"><img src="https://img.shields.io/badge/vitest-4.1-FCC72B.svg?style=flat-square&logo=vitest&logoColor=black" alt="Vitest" /></a>
     <img src="https://img.shields.io/badge/protocols-ACP%20%7C%20MCP%20%7C%20A2A-6E40C9?style=flat-square" alt="Protocols" />
   </p>
 </div>
-
----
-
-[[_TOC_]]
 
 ---
 
@@ -112,6 +108,26 @@ For each file that both sides change, Bridge reads CODEOWNERS (at the merge base
 
 Use `--trusted main` when agent branches may share commits that are not on your protected branch. Bridge then reads CODEOWNERS from `main` and blocks the plan when the merge base is not on `main`. Criss-cross histories with more than one merge base are refused (exit 1).
 
+Example run (two agent worktrees edited the same file, neither author is a CODEOWNER, so the plan is blocked with exit code 3):
+
+```text
+$ bridge resolve ../agent-a ../agent-b
+bridge resolve: BLOCKED_CONFLICT
+Left:   agent-a (2efa4c6), 1 commit, 1 file changed
+Right:  agent-b (20233c5), 1 commit, 1 file changed
+Merge base: 316493d
+Authority source: CODEOWNERS at merge base
+Policy: owner signature required for owner standing
+
+Findings (1):
+  src/app.ts
+    Status: BLOCKED_CONFLICT (NO_STANDING)
+    Owners: @alice (rule "src/", line 1)
+    Left  [agent-a]: NON_OWNER  a@x.dev  sig N  commit 2efa4c6
+    Right [agent-b]: NON_OWNER  a@x.dev  sig N  commit 20233c5
+    Action: Neither side has owner standing. Request a review from @alice.
+```
+
 | Status | Condition | Exit code |
 | :--- | :--- | :--- |
 | `PERMITTED` | No file changes on both sides, or both sides produce the same content | 0 |
@@ -140,12 +156,15 @@ Use `--trusted main` when agent branches may share commits that are not on your 
 ### Installation
 ```bash
 # Clone and install dependencies
-git clone https://gitlab.com/aryankori/bridge.git
+git clone https://github.com/aryankori/bridge.git
 cd bridge
 pnpm install
 ```
 
 ### Build & Quality Verification
+
+> `pnpm experiment:validate` checks that the `claude` and `opencode` CLIs are installed. Without them it fails locally; run it as `CI=1 pnpm experiment:validate` to skip that check.
+
 | Command | Action |
 | :--- | :--- |
 | `pnpm typecheck` | Validates TypeScript compiler strictness |
